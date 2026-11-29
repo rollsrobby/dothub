@@ -72,6 +72,30 @@ return {
         per_filetype = { sql = { 'dadbod' } },
         providers = {
           dadbod = { name = 'Dadbod', module = 'vim_dadbod_completion.blink' },
+          lsp = {
+            -- tsc returns edits covering the whole string literal, possibly across lines.
+            -- End them at the cursor; blink then shifts the end by the typed characters.
+            transform_items = function(ctx, items)
+              local row, byte_col = unpack(vim.api.nvim_win_get_cursor(0))
+              local line = vim.api.nvim_get_current_line()
+              local before, after = line:sub(1, byte_col), line:sub(byte_col + 1)
+              local quote = before:match('.*(["\'])')
+              local unclosed = quote ~= nil and select(2, before:gsub(quote, '')) % 2 == 1
+                  and not after:find(quote, 1, true)
+              for _, item in ipairs(items) do
+                local edit = item.textEdit
+                local range = edit and (edit.range or edit.replace)
+                if range and item.cursor_column and range.start.line <= row - 1
+                    and (range['end'].line > row - 1 or (range['end'].line == row - 1 and range['end'].character > item.cursor_column)) then
+                  range['end'] = { line = row - 1, character = item.cursor_column }
+                  if unclosed then
+                    edit.newText = edit.newText .. quote
+                  end
+                end
+              end
+              return items
+            end,
+          },
         }
       },
 
