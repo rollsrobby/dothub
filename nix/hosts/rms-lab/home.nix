@@ -10,6 +10,7 @@
         self.homeModules.opencode
         self.homeModules.rex
         self.homeModules.configLinks
+        self.homeModules.gnomeKeyring
       ];
       home.stateVersion = "26.05";
       home.packages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.tree-sitter ];

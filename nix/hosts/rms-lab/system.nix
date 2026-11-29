@@ -50,7 +50,7 @@
       services.opencodeServer.enable = true;
       home-manager.users.rms = self.homeModules.rmsLab;
       system.stateVersion = "26.05";
-      services.fwupd.enable =  true;
+      services.fwupd.enable = true;
 
       boot.loader.systemd-boot.enable = true;
       boot.loader.systemd-boot.configurationLimit = 10;
