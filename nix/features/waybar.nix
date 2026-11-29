@@ -227,9 +227,33 @@
             orientation = "inherit";
             # Keep metrics stationary and clickable; no hover-to-reveal drawer.
             modules = [
+              "temperature"
               "cpu"
               "memory"
             ];
+          };
+
+          # An empty format hides the module until the CPU runs hot.
+          temperature = {
+            hwmon-path-abs = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
+            input-filename = "temp1_input";
+            interval = 5;
+            critical-threshold = 85;
+            format = "";
+            format-critical = "󰔏 {temperatureC}°C";
+            tooltip-format = "CPU temperature: {temperatureC}°C\nClick: system monitor";
+            on-click = "${ghostty} -e ${btop}";
+          };
+
+          backlight = {
+            format = "{icon} {percent}%";
+            format-icons = [
+              "󰃞"
+              "󰃟"
+              "󰃠"
+            ];
+            scroll-step = 5;
+            tooltip-format = "Laptop display brightness: {percent}%\nScroll: adjust brightness";
           };
 
           idle_inhibitor = {
@@ -283,7 +307,7 @@
               "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}" + networkActions;
             tooltip-format-ethernet = "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}" + networkActions;
             tooltip-format-disconnected = "Disconnected" + networkActions;
-            interval = 3;
+            interval = 10;
             spacing = 1;
             on-click = "${ghostty} --title=wifitui -e ${wifitui}";
             on-click-right = "${ghostty} -e ${nmtui}";
@@ -368,12 +392,16 @@
           };
 
           pulseaudio = {
-            format = "{icon} {volume}%";
+            format = "{icon} {volume}%{format_source}";
             on-click = "${pavucontrol}";
             on-click-right = "${wpctl} set-mute @DEFAULT_AUDIO_SINK@ toggle";
-            tooltip-format = "{desc}\nOutput: {icon} · {volume}%\nScroll: adjust volume\nClick: audio mixer\nRight-click: toggle mute";
+            on-click-middle = "${wpctl} set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+            tooltip-format = "{desc}\nOutput: {icon} · {volume}%\nScroll: adjust volume\nClick: audio mixer\nRight-click: toggle mute\nMiddle-click: toggle microphone mute";
             scroll-step = 5;
-            format-muted = "";
+            # The microphone only takes bar space while it is muted.
+            format-source = "";
+            format-source-muted = " 󰍭";
+            format-muted = " Muted{format_source}";
             format-icons = {
               headphone = "";
               headset = "";
@@ -398,6 +426,7 @@
             };
             modules = [
               "custom/expand-icon"
+              "backlight"
               "custom/bluetooth-settings"
               "tray"
             ];
@@ -405,7 +434,7 @@
 
           "custom/expand-icon" = {
             format = "󰍜";
-            tooltip-format = "Click to show/hide Bluetooth and tray";
+            tooltip-format = "Click to show/hide brightness, Bluetooth and tray";
           };
 
           tray = {

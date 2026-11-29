@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import time
 from datetime import datetime
 from urllib.request import urlopen
 
@@ -33,16 +34,40 @@ def reading(data):
     details = (
         f"{location}\n{current['weatherDesc'][0]['value']}\n"
         f"Feels like {current['FeelsLikeC']}°C · Humidity {current['humidity']}%\n"
-        f"Wind {current['windspeedKmph']} km/h\nUpdated {updated}"
+        f"Wind {current['windspeedKmph']} km/h\n{forecast(data)}Updated {updated}"
     )
     return {"text": f"{icon} {temperature}°C", "tooltip": html.escape(details), "class": "fresh"}
 
 
+def forecast(data):
+    # The forecast is optional: a missing one must not discard the current reading.
+    try:
+        today = data["weather"][0]
+        low, high = int(today["mintempC"]), int(today["maxtempC"])
+        rain = max(int(hour["chanceofrain"]) for hour in today["hourly"])
+    except (ValueError, KeyError, IndexError, TypeError):
+        return ""
+    return f"Today {low} to {high}°C · Rain {rain}%\n"
+
+
+def fetch():
+    # Right after boot or resume the network may not be up yet: retry briefly
+    # instead of showing "unavailable" until the next 15-minute poll.
+    deadline = time.monotonic() + 30
+    while True:
+        try:
+            # No location in the URL: preserve the existing public-IP geolocation.
+            with urlopen("https://wttr.in/?format=j1", timeout=8) as response:
+                return json.load(response)
+        except OSError:
+            if time.monotonic() + 5 > deadline:
+                raise
+            time.sleep(5)
+
+
 def weather(cache):
     try:
-        # No location in the URL: preserve the existing public-IP geolocation.
-        with urlopen("https://wttr.in/?format=j1", timeout=8) as response:
-            result = reading(json.load(response))
+        result = reading(fetch())
     except (OSError, ValueError, KeyError, IndexError, TypeError):
         try:
             result = json.loads(cache.read_text())

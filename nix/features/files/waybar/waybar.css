@@ -58,6 +58,8 @@ window#waybar {
 #systemd-failed-units,
 #custom-power-profile,
 #battery,
+#backlight,
+#temperature,
 #network,
 #bluetooth {
   min-width: 20px;
@@ -84,6 +86,7 @@ window#waybar {
 }
 
 #systemd-failed-units,
+#temperature.critical,
 #memory.critical {
   color: @danger;
 }
@@ -175,11 +178,11 @@ tooltip {
 menu {
   border-radius: 15px;
   background: @menuSurface;
-  color: @warning;
 }
 
 menuitem {
   border-radius: 15px;
+  padding: 8px 14px;
 }
 
 /* Three visual zones without extra separator widgets or moving controls. */
@@ -195,10 +198,6 @@ menuitem {
   font-size: 13px;
   font-weight: normal;
   min-width: 72px;
-}
-
-menuitem {
-  padding: 8px 14px;
 }
 
 /* Reserve each control's widest normal state so neighboring hit areas stay put. */
@@ -229,6 +228,8 @@ menuitem {
 #bluetooth:hover,
 #pulseaudio:hover,
 #battery:hover,
+#backlight:hover,
+#temperature:hover,
 #idle_inhibitor:hover,
 #systemd-failed-units:hover,
 #workspaces button:hover {
