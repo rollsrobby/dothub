@@ -20,5 +20,9 @@
         hostname = "rex-${osConfig.networking.hostName}";
       };
     };
+
+    systemd.user.services.rex.Service.Environment = [
+      "SSH_AUTH_SOCK=/run/user/1000/ssh-agent"
+    ];
   };
 }
