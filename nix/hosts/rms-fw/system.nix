@@ -88,6 +88,10 @@
       security.rtkit.enable = true;
       security.pki.certificateFiles = [ ./cosmos-emulator.pem ];
 
+      hardware.keyboard.zsa.enable = true;
+      users.groups.plugdev = { };
+      users.users.rms.extraGroups = [ "plugdev" ];
+
       services.openssh = {
         openFirewall = false;
         settings = {
