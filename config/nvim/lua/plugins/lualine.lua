@@ -25,7 +25,17 @@ return {
         },
       },
       sections = {
-        lualine_a = {},
+        lualine_a = {
+          {
+            function()
+              return "Recording @" .. vim.fn.reg_recording()
+            end,
+            cond = function()
+              return vim.fn.reg_recording() ~= ""
+            end,
+            color = { fg = "#ffffff", bg = "#9f1239", gui = "bold" },
+          },
+        },
         lualine_b = {
           "fancy_branch",
         },
@@ -64,6 +74,15 @@ return {
       },
       tabline = {},
       extensions = { "neo-tree", "lazy" },
+    })
+
+    vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+      group = vim.api.nvim_create_augroup("lualine-recording", { clear = true }),
+      callback = function()
+        vim.schedule(function()
+          require("lualine").refresh({ place = { "statusline" } })
+        end)
+      end,
     })
   end,
 }
