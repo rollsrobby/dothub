@@ -121,11 +121,11 @@
               none = "";
               notification = "󱅫";
               dnd-none = "";
-              dnd-notification = "";
+              dnd-notification = "";
               inhibited-none = "";
-              inhibited-notification = "";
+              inhibited-notification = "";
               dnd-inhibited-none = "";
-              dnd-inhibited-notification = "";
+              dnd-inhibited-notification = "";
             };
             on-click = "${pkgs.swaynotificationcenter}/bin/swaync-client -t -sw";
             on-click-right = "${pkgs.swaynotificationcenter}/bin/swaync-client -d -sw";
@@ -168,6 +168,7 @@
 
           "hyprland/workspaces" = {
             on-click = "activate";
+            tooltip = false;
             format = "{icon}";
             format-icons = {
               default = "";
@@ -455,6 +456,18 @@
     {
       programs.waybar = {
         enable = true;
+        # Waybar positions both module and tray menus at the pointer. Anchor
+        # their top center to the bottom center of the corresponding button.
+        package = pkgs.waybar.overrideAttrs (old: {
+          postPatch = (old.postPatch or "") + ''
+            substituteInPlace src/AModule.cpp \
+              --replace-fail 'gtk_menu_popup_at_pointer(GTK_MENU(menu_),' \
+                'gtk_menu_popup_at_widget(GTK_MENU(menu_), GTK_WIDGET(event_box_.gobj()), GDK_GRAVITY_SOUTH, GDK_GRAVITY_NORTH,'
+            substituteInPlace src/modules/sni/item.cpp \
+              --replace-fail 'gtk_menu->popup_at_pointer(' \
+                'gtk_menu_popup_at_widget(gtk_menu->gobj(), GTK_WIDGET(event_box.gobj()), GDK_GRAVITY_SOUTH, GDK_GRAVITY_NORTH, '
+          '';
+        });
         systemd.enable = true;
         settings = waybarSettings;
         style = waybarStyle;

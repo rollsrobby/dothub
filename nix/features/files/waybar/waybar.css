@@ -31,7 +31,7 @@ window#waybar {
 }
 
 #workspaces button.empty {
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
 #workspaces button:hover,
@@ -40,8 +40,9 @@ window#waybar {
   opacity: 1;
 }
 
-#workspaces button.active {
-  background-color: alpha(@workspaceActive, 0.14);
+#workspaces button.active,
+#workspaces button.active:hover {
+  background-color: alpha(@workspaceActive, 0.08);
   border-bottom-color: @workspaceActive;
 }
 
@@ -59,21 +60,17 @@ window#waybar {
   color: @surface;
 }
 
-#custom-nixos,
 #custom-notification.notification {
   color: @accent;
 }
 
 #custom-notification.dnd-none,
 #custom-notification.inhibited-none,
-#custom-notification.dnd-inhibited-none {
-  color: alpha(@text, 0.6);
-}
-
+#custom-notification.dnd-inhibited-none,
 #custom-notification.dnd-notification,
 #custom-notification.inhibited-notification,
 #custom-notification.dnd-inhibited-notification {
-  color: @warning;
+  color: alpha(@text, 0.6);
 }
 
 #custom-nixos,
