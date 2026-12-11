@@ -2,14 +2,14 @@ return {
   {
     "folke/tokyonight.nvim",
     config = function()
-      require("tokyonight").setup({
-        on_highlights = function(hl, colors)
-          -- Keep references readable, including plain text and the word under the cursor.
-          for _, group in ipairs({ "LspReferenceText", "LspReferenceRead", "LspReferenceWrite", "LspReferenceTarget" }) do
-            hl[group] = { fg = colors.fg, bg = colors.bg_highlight }
-          end
-        end,
-      })
+      -- require("tokyonight").setup({
+      --   on_highlights = function(hl, colors)
+      --     -- Keep references readable, including plain text and the word under the cursor.
+      --     for _, group in ipairs({ "LspReferenceText", "LspReferenceRead", "LspReferenceWrite", "LspReferenceTarget" }) do
+      --       hl[group] = { fg = colors.fg, bg = colors.bg_highlight }
+      --     end
+      --   end,
+      -- })
       vim.cmd.colorscheme "tokyonight-night"
       -- Override background to match terminal (RGB 37 40 58 = #25263a)
       -- vim.api.nvim_set_hl(0, 'Normal', { bg = '#25263a' })
