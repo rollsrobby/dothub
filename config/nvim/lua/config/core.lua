@@ -57,16 +57,12 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end
 })
 
-local esc = vim.api.nvim_replace_termcodes("<Esc>", true, true, true)
 vim.api.nvim_create_autocmd('FileType', {
-  desc = 'Add Macro to console.log highlighted var',
-  pattern = { 'javascript', 'typescript' },
-  group = vim.api.nvim_create_augroup('js-log-macro', { clear = true }),
-  callback = function()
-    vim.fn.setreg('l', "yoconsole.log('" .. esc .. "pa:'" .. esc .. "a, " .. esc .. "pa);" .. esc)
-    -- console.log('setreg:', setreg)
-    vim.fn.setreg('e', "yoyield* Effect.logInfo('" .. esc .. "pa:'" .. esc .. "a, " .. esc .. "pa);" .. esc)
-    -- yield* Effect.logInfo('setreg:', setreg)
+  desc = 'Log the current word or selected expression',
+  pattern = { 'javascript', 'typescript', 'javascriptreact', 'typescriptreact', 'cs' },
+  group = vim.api.nvim_create_augroup('log-expression', { clear = true }),
+  callback = function(args)
+    require('config.log').setup(args.buf, args.match)
   end
 })
 
