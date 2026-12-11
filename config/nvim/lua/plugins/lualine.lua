@@ -53,9 +53,9 @@ return {
           { "fancy_searchcount" },
         },
         lualine_x = {
-          "lsp_status",
+          { "lsp_status", cond = function() return vim.o.columns >= 110 end },
           "fancy_diff",
-          "progress",
+          { "progress", cond = function() return vim.o.columns >= 90 end },
           "location",
         },
         lualine_y = {

@@ -8,7 +8,8 @@ return {
     opts = {
       input = { enabled = true },
       statuscolumn = { enabled = true },
-      words = { enabled = true },
+      words = { enabled = true, modes = { "n" } },
+      bigfile = { enabled = true },
       image = { enabled = true },
       -- scroll = { enabled = true },
       picker = {
@@ -30,6 +31,7 @@ return {
       { "<leader>gg", function() Snacks.lazygit() end,                                        desc = "Lazygit" },
       { "<leader>gl", function() Snacks.lazygit.log() end,                                    desc = "Lazygit Log (cwd)" },
       { "<leader>un", function() Snacks.notifier.hide() end,                                  desc = "Dismiss All Notifications" },
+      { "<leader>ud", function() Snacks.toggle.diagnostics():toggle() end,                    desc = "Toggle diagnostics" },
       { "]]",         function() Snacks.words.jump(vim.v.count1) end,                         desc = "Next Reference",              mode = { "n" } },
       { "[[",         function() Snacks.words.jump(-vim.v.count1) end,                        desc = "Prev Reference",              mode = { "n" } },
       { "<leader>fd", function() Snacks.picker.files() end,                                   desc = "Find in directory" },
@@ -39,6 +41,10 @@ return {
       { "<leader>fh", function() Snacks.picker.help() end,                                    desc = "Find help tags" },
       { "<leader>fc", function() Snacks.picker.grep_word() end,                               desc = "Find String" },
       { "<leader>fg", function() require("plugins.snacks.multigrep").pick() end,              desc = "Grep in files" },
+      { "<leader>fr", function() Snacks.picker.recent({ filter = { cwd = true } }) end,       desc = "Recent files in directory" },
+      { "<leader>fp", function() Snacks.picker.resume() end,                                   desc = "Resume previous picker" },
+      { "<leader>fm", function() Snacks.picker.git_status() end,                               desc = "Find changed Git files" },
+      { "<leader>fs", function() Snacks.picker.lsp_workspace_symbols() end,                    desc = "Find workspace symbols" },
     },
   }
 }

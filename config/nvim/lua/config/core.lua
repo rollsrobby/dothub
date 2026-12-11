@@ -77,37 +77,36 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+local available_parsers
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "*" },
   callback = function(args)
     local ft = vim.bo[args.buf].filetype
+    if ft == "bigfile" then return end
     local lang = vim.treesitter.language.get_lang(ft)
-
-    if not vim.treesitter.language.add(lang) then
-      -- this stupid tracking is here only because
-      -- they have added warnings on absent parsers
-      local available = vim.g.ts_available
-          or require("nvim-treesitter").get_available()
-      if not vim.g.ts_available then
-        vim.g.ts_available = available
-      end
-      if vim.tbl_contains(available, lang) then
-        require("nvim-treesitter").install(lang)
-      end
-    end
-
+    if not lang then return end
     if vim.treesitter.language.add(lang) then
       vim.treesitter.start(args.buf, lang)
-      -- this is an experimental feature
-      -- vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-      -- vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
-      -- vim.wo[0][0].foldmethod = "expr"
+      return
+    end
+
+    local ts = require("nvim-treesitter")
+    available_parsers = available_parsers or ts.get_available()
+    if vim.tbl_contains(available_parsers, lang) then
+      ts.install(lang):await(vim.schedule_wrap(function(err)
+        if not err and vim.api.nvim_buf_is_loaded(args.buf) and vim.bo[args.buf].filetype == ft
+            and vim.treesitter.language.add(lang) then
+          vim.treesitter.start(args.buf, lang)
+        end
+      end))
     end
   end,
 })
 
 local signs = { Error = ' ', Warn = ' ', Hint = '󰠠 ', Info = ' ' }
 vim.diagnostic.config({
+  severity_sort = true,
+  virtual_text = { current_line = true, spacing = 2, prefix = "●" },
+  float = { border = "rounded", source = "if_many" },
   signs = {
     text = {
       [vim.diagnostic.severity.ERROR] = signs.Error,

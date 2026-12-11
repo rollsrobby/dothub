@@ -91,6 +91,7 @@
         azurite
         cargo
         devenv
+        docker-language-server
         git-spice
         lazydocker
         lua-language-server
@@ -101,6 +102,7 @@
         nixd
         nixfmt
         ollama
+        stylua
         tmuxp
         tombi
         tuicr

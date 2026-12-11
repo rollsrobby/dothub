@@ -9,12 +9,14 @@ return {
     capabilities = require('blink.cmp').get_lsp_capabilities(capabilities);
 
     local on_attach = function(_, bufnr)
-      local opts = { noremap = true, silent = true, buffer = bufnr }
-      vim.keymap.set('n', 'grd', function() Snacks.picker.lsp_definitions() end, opts)
-      vim.keymap.set('n', 'grr', function() Snacks.picker.lsp_references() end, opts)
-      vim.keymap.set('n', 'gri', function() Snacks.picker.lsp_implementations() end, opts)
-      vim.keymap.set('n', '<leader>D', function() Snacks.picker.diagnostics_buffer() end, opts)
-      vim.keymap.set('n', 'gra', vim.lsp.buf.code_action, opts)
+      local function map(key, action, desc)
+        vim.keymap.set('n', key, action, { silent = true, buffer = bufnr, desc = desc })
+      end
+      map('grd', function() Snacks.picker.lsp_definitions() end, 'Go to definition')
+      map('grr', function() Snacks.picker.lsp_references() end, 'Find references')
+      map('gri', function() Snacks.picker.lsp_implementations() end, 'Find implementations')
+      map('<leader>D', function() Snacks.picker.diagnostics_buffer() end, 'Buffer diagnostics')
+      map('gra', vim.lsp.buf.code_action, 'Code actions')
     end
 
     vim.lsp.config('*', {
@@ -84,7 +86,7 @@ return {
       'tsc',
       'jsonls',
       'tailwindcss',
-      'docker-language-server',
+      'docker_language_server',
       'yamlls',
       'lua_ls',
       'nixd',
