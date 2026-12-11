@@ -25,26 +25,55 @@ window#waybar {
   min-width: 10px;
   padding: 0 8px;
   margin: 0 1.5px;
-  color: @accent;
   background: transparent;
+  border-radius: 6px;
   border-bottom: 3px solid transparent;
 }
 
 #workspaces button.empty {
-  opacity: 0.3;
-  border-bottom: 0;
+  opacity: 0.5;
+}
+
+#workspaces button:hover,
+#workspaces button.active,
+#workspaces button.urgent {
+  opacity: 1;
 }
 
 #workspaces button.active {
-  /* Match the tray's tinted treatment using the workspace accent colors. */
-  color: @accent;
-  background-color: alpha(@workspaceActive, 0.09);
-  border-radius: 6px;
-  border-bottom: 3px solid @workspaceActive;
+  background-color: alpha(@workspaceActive, 0.14);
+  border-bottom-color: @workspaceActive;
 }
 
-#workspaces button.urgent {
+#workspaces button.active label {
+  color: @workspaceActive;
+}
+
+#workspaces button.urgent,
+#workspaces button.urgent:hover {
   background: @danger;
+  border-bottom-color: @danger;
+}
+
+#workspaces button.urgent label {
+  color: @surface;
+}
+
+#custom-nixos,
+#custom-notification.notification {
+  color: @accent;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.inhibited-none,
+#custom-notification.dnd-inhibited-none {
+  color: alpha(@text, 0.6);
+}
+
+#custom-notification.dnd-notification,
+#custom-notification.inhibited-notification,
+#custom-notification.dnd-inhibited-notification {
+  color: @warning;
 }
 
 #custom-nixos,
@@ -167,8 +196,17 @@ window#waybar {
   color: alpha(@text, 0.55);
 }
 
-tooltip {
-  padding: 2px;
+tooltip,
+menu {
+  background: @menuSurface;
+  border: 1px solid alpha(@text, 0.16);
+  border-radius: 10px;
+}
+
+tooltip label {
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: normal;
 }
 
 .hidden {
@@ -176,13 +214,22 @@ tooltip {
 }
 
 menu {
-  border-radius: 15px;
-  background: @menuSurface;
+  padding: 4px;
+}
+
+menu separator {
+  min-height: 1px;
+  margin: 4px 10px;
+  background: alpha(@text, 0.16);
 }
 
 menuitem {
-  border-radius: 15px;
+  border-radius: 6px;
   padding: 8px 14px;
+}
+
+menuitem:hover {
+  background: alpha(@selection, 0.18);
 }
 
 /* Three visual zones without extra separator widgets or moving controls. */

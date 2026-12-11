@@ -101,7 +101,7 @@
 
           "custom/nixos" = {
             format = "";
-            tooltip = false;
+            tooltip-format = "Click: lock, suspend, restart or shut down";
             menu = "on-click";
             menu-file = "~/.config/waybar/power_menu.xml";
             menu-actions = {
@@ -129,6 +129,7 @@
             };
             on-click = "${pkgs.swaynotificationcenter}/bin/swaync-client -t -sw";
             on-click-right = "${pkgs.swaynotificationcenter}/bin/swaync-client -d -sw";
+            exec-on-event = false;
             tooltip-format = "Notifications\nClick: open history\nRight-click: Do Not Disturb";
             escape = true;
             restart-interval = 5;
@@ -137,7 +138,9 @@
           "custom/weather" = {
             exec = "~/.config/waybar/scripts/get_weather.sh";
             signal = 8;
-            on-click = "${pkgs.procps}/bin/pkill -RTMIN+8 waybar";
+            # The signal already refreshes every instance, including this one.
+            exec-on-event = false;
+            on-click = "${pkgs.procps}/bin/pkill -RTMIN+8 -x waybar";
             return-type = "json";
             format = "{}";
             tooltip = true;
@@ -304,8 +307,10 @@
             format-ethernet = "󰀂 LAN";
             format-disconnected = "󰤮";
             tooltip-format-wifi =
-              "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}" + networkActions;
-            tooltip-format-ethernet = "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}" + networkActions;
+              "{essid} · {signalStrength}% · {frequency} GHz\n{ifname} · {ipaddr}/{cidr}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}"
+              + networkActions;
+            tooltip-format-ethernet =
+              "{ifname} · {ipaddr}/{cidr}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}" + networkActions;
             tooltip-format-disconnected = "Disconnected" + networkActions;
             interval = 10;
             spacing = 1;
@@ -498,16 +503,16 @@
                     </object>
                 </child>
                 <child>
-                    <object class="GtkMenuItem" id="shutdown">
-                        <property name="label">Shutdown</property>
-                    </object>
-                </child>
-                <child>
                     <object class="GtkSeparatorMenuItem" id="delimiter1" />
                 </child>
                 <child>
                     <object class="GtkMenuItem" id="reboot">
-                        <property name="label">Reboot</property>
+                        <property name="label">Restart</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkMenuItem" id="shutdown">
+                        <property name="label">Shut Down</property>
                     </object>
                 </child>
             </object>
