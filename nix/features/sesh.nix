@@ -9,13 +9,23 @@
         package =
           if lib.versionOlder pkgs.sesh.version "2.36.0" then
             pkgs.sesh.overrideAttrs (
-              final: old: {
+              final: old:
+              {
                 version = "2.36.0";
                 src = old.src.override {
                   tag = "v${final.version}";
                   hash = "sha256-55M+bOQv8XzeHsoqZ/Z8NcutX0XK1EUb8kzdNwJCoLM=";
                 };
                 vendorHash = "sha256-l7q2N97OYcb8ycUzyt2R40Tg6DXE1SQwjydUOlOgRZo=";
+              }
+              // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+                # Sesh's shell mocks expect "rex", not the absolute path of a
+                # locally installed Rex.app. Only PATH lookup needs to succeed.
+                preCheck = (old.preCheck or "") + ''
+                  mkdir -p "$TMPDIR/test-bin"
+                  ln -s "$(type -P false)" "$TMPDIR/test-bin/rex"
+                  export PATH="$TMPDIR/test-bin:$PATH"
+                '';
               }
             )
           else
