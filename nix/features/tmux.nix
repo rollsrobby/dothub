@@ -1,6 +1,6 @@
 {
   flake.homeModules.tmux =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     let
       themeRuntimePath =
         pkgs.lib.makeBinPath (
@@ -111,7 +111,7 @@
           bind -T copy-mode-vi v send -X begin-selection
           bind P paste-buffer
           bind x kill-pane
-          bind -N "last-session (via sesh)" L run-shell "${pkgs.sesh}/bin/sesh last"
+          bind -N "last-session (via sesh)" L run-shell "${config.programs.sesh.package}/bin/sesh last"
           bind -N "lazygit" g new-window -c '#{pane_current_path}' -n "🌳 git" "${pkgs.lazygit}/bin/lazygit 2> /dev/null"
 
         '';
