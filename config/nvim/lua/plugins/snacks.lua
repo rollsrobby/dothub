@@ -44,6 +44,7 @@ return {
       { "<leader>fr", function() Snacks.picker.recent({ filter = { cwd = true } }) end,       desc = "Recent files in directory" },
       { "<leader>fp", function() Snacks.picker.resume() end,                                   desc = "Resume previous picker" },
       { "<leader>fm", function() Snacks.picker.git_status() end,                               desc = "Find changed Git files" },
+      { "<leader>ft", function() Snacks.picker.todo_comments() end,                            desc = "Find TODO comments" },
       { "<leader>fs", function() Snacks.picker.lsp_workspace_symbols() end,                    desc = "Find workspace symbols" },
     },
   }

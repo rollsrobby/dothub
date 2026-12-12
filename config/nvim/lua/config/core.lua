@@ -22,9 +22,9 @@ require('vim._core.ui2').enable()
 
 vim.cmd('packadd nvim.undotree')
 
-vim.keymap.set("n", "<space><space>x", "<cmd>source %<CR>")
-vim.keymap.set("n", "<space>x", ":.lua<CR>")
-vim.keymap.set("v", "<space>x", ":lua<CR>")
+vim.keymap.set("n", "<space>xf", "<cmd>source %<CR>", { desc = "Execute Lua file" })
+vim.keymap.set("n", "<space>xl", "<cmd>.lua<CR>", { desc = "Execute Lua line" })
+vim.keymap.set("x", "<space>xl", ":lua<CR>", { desc = "Execute selected Lua lines" })
 
 -- vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Window navigation left", noremap = true, silent = true })
 -- vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Window navigation down", noremap = true, silent = true })
