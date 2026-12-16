@@ -48,7 +48,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    rex-rune.url = "github:rollsrobby/rex-rune";
+    rex-rune.url = "github:shuv1337/rex-rune";
+    # rex-rune.url = "github:rollsrobby/rex-rune";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./nix);

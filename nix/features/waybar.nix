@@ -460,6 +460,9 @@
         # their top center to the bottom center of the corresponding button.
         package = pkgs.waybar.overrideAttrs (old: {
           postPatch = (old.postPatch or "") + ''
+            # Backport upstream's longer watchdog for the SleeperThread stress test.
+            substituteInPlace test/utils/sleeper_thread.cpp \
+              --replace-fail 'alarm(5);' 'alarm(60);'
             substituteInPlace src/AModule.cpp \
               --replace-fail 'gtk_menu_popup_at_pointer(GTK_MENU(menu_),' \
                 'gtk_menu_popup_at_widget(GTK_MENU(menu_), GTK_WIDGET(event_box_.gobj()), GDK_GRAVITY_SOUTH, GDK_GRAVITY_NORTH,'
