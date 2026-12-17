@@ -8,6 +8,7 @@
         self.homeModules.ssh
         self.homeModules.fish
         self.homeModules.opencode
+        self.homeModules.localLlm
         self.homeModules.rex
         self.homeModules.configLinks
         self.homeModules.gnomeKeyring

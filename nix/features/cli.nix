@@ -101,7 +101,7 @@
         nix-search-tv
         nixd
         nixfmt
-        ollama
+        # ollama
         stylua
         tmuxp
         tombi

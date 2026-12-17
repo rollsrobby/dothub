@@ -1,8 +1,10 @@
+{ inputs, ... }:
 {
   flake.nixosModules.rmsLabHardware =
     { modulesPath, ... }:
     {
       imports = [
+        inputs.nixos-hardware.nixosModules.framework-desktop-amd-ai-max-300-series
         (modulesPath + "/installer/scan/not-detected.nix")
       ];
 
@@ -14,7 +16,6 @@
         "usbhid"
         "sd_mod"
       ];
-      boot.initrd.kernelModules = [ ];
       boot.kernelModules = [ "kvm-amd" ];
       boot.extraModulePackages = [ ];
 

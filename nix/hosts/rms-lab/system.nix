@@ -15,6 +15,7 @@
         self.nixosModules.zsh
         self.nixosModules.rex
         self.nixosModules.opencodeServer
+        self.nixosModules.localLlm
       ];
 
       networking.hostName = "rms-lab";
@@ -48,6 +49,12 @@
       ];
 
       services.opencodeServer.enable = true;
+      services.ollama.loadModels = [
+        "qwen3.5:35b"
+        "qwen3-coder:30b"
+      ];
+      # Commented out for now. Remove undefined models from local machine
+      # services.ollama.syncModels = true;
       home-manager.users.rms = self.homeModules.rmsLab;
       system.stateVersion = "26.05";
       services.fwupd.enable = true;
