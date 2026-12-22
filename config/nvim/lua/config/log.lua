@@ -30,7 +30,7 @@ local function log(call)
   end
 
   local indent = vim.fn.getline(row):match('^%s*')
-  vim.api.nvim_buf_set_lines(0, row, row, false, vim.split(indent .. statement, '\n'))
+  vim.api.nvim_buf_set_lines(0, row, row, false, indent .. statement)
   vim.api.nvim_win_set_cursor(0, { row + 1, #indent })
 end
 

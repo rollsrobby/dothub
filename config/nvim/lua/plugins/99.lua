@@ -15,8 +15,8 @@ return {
       -- logging mechanisms within 99.  This is for more debugging purposes
       local cwd = vim.uv.cwd()
       local basename = vim.fs.basename(cwd)
-      local log_dir = vim.fs.joinpath(vim.fn.stdpath("state"), "99")
-      vim.fn.mkdir(log_dir, "p")
+      local log_dir = vim.fs.joinpath(vim.fn.stdpath("log"), "99")
+      vim.fs.mkdir(log_dir, { parents = true })
       _99.setup({
         -- provider = _99.Providers.ClaudeCodeProvider,  -- default: OpenCodeProvider
         model = 'opencode/claude-sonnet-5-5',

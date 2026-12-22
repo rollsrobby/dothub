@@ -10,6 +10,7 @@ vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.signcolumn = "yes:1"
 vim.opt.scrolloff = 10
+vim.opt.scrolloffpad = 1
 vim.opt.expandtab = true
 vim.opt.clipboard = "unnamedplus"
 vim.opt.cursorline = true
@@ -49,11 +50,11 @@ vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Remove search high
 -- vim.keymap.set("i", "jk", "<Esc>");
 -- vim.bo.formatexpr = "v:vim.lsp.formatexpr()"
 
-vim.api.nvim_create_autocmd('TextYankPost', {
-  desc = 'Highlight when yanking (copying) text',
-  group = vim.api.nvim_create_augroup('kickstart-highlights-yank', { clear = true }),
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
+  desc = 'Highlight yanked and pasted text',
+  group = vim.api.nvim_create_augroup('highlight-text', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op({ timeout = 150 })
   end
 })
 

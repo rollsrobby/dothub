@@ -60,7 +60,7 @@ return {
         if token:sub(1, 1) == '/' then
           return token
         end
-        local cwd = vim.loop.fs_readlink('/proc/' .. pid .. '/cwd')
+        local cwd = vim.uv.fs_readlink('/proc/' .. pid .. '/cwd')
         return cwd and (cwd .. '/' .. token) or token
       end
 
@@ -142,7 +142,7 @@ return {
       end
 
       local function is_functions_project(csproj)
-        if vim.loop.fs_stat(vim.fn.fnamemodify(csproj, ':h') .. '/host.json') then
+        if vim.uv.fs_stat(vim.fn.fnamemodify(csproj, ':h') .. '/host.json') then
           return true
         end
         local f = io.open(csproj, 'r')

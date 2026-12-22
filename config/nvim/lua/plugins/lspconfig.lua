@@ -8,20 +8,23 @@ return {
     }
     capabilities = require('blink.cmp').get_lsp_capabilities(capabilities);
 
-    local on_attach = function(_, bufnr)
+    local function on_attach(args)
       local function map(key, action, desc)
-        vim.keymap.set('n', key, action, { silent = true, buffer = bufnr, desc = desc })
+        vim.keymap.set('n', key, action, { silent = true, buffer = args.buf, desc = desc })
       end
       map('grd', function() Snacks.picker.lsp_definitions() end, 'Go to definition')
       map('grr', function() Snacks.picker.lsp_references() end, 'Find references')
       map('gri', function() Snacks.picker.lsp_implementations() end, 'Find implementations')
       map('<leader>D', function() Snacks.picker.diagnostics_buffer() end, 'Buffer diagnostics')
-      map('gra', vim.lsp.buf.code_action, 'Code actions')
     end
+
+    vim.api.nvim_create_autocmd('LspAttach', {
+      group = vim.api.nvim_create_augroup('lsp-keymaps', { clear = true }),
+      callback = on_attach,
+    })
 
     vim.lsp.config('*', {
       root_markers = { '.git', '.bare' },
-      on_attach = on_attach,
       capabilities = capabilities
     })
 
@@ -54,8 +57,8 @@ return {
       },
     })
 
-    local log_dir = vim.fs.joinpath(vim.fn.stdpath("state"), "roslyn_ls", "logs")
-    vim.fn.mkdir(log_dir, "p")
+    local log_dir = vim.fs.joinpath(vim.fn.stdpath("log"), "roslyn_ls")
+    vim.fs.mkdir(log_dir, { parents = true })
     vim.lsp.config('roslyn_ls', {
       root_dir = function(bufnr, on_dir)
         local root = vim.fs.root(bufnr, function(name)
@@ -72,8 +75,6 @@ return {
         '--stdio',
         '--autoLoadProjects',
       },
-      on_attach = on_attach,
-      capabilities = capabilities
     })
 
     vim.lsp.config('bicep', {
